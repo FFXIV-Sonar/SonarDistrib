@@ -396,10 +396,10 @@ namespace Sonar.Trackers
 
     public static class RelayStateExtensions
     {
-        /// <summary>Get the Estimated Time To Death</summary>
+        /// <summary>Get the Estimated Time To Death (Relative from <see cref="RelayState.LastUntouched"/>).</summary>
         public static double GetEstimatedTimeToDeath(this RelayState<HuntRelay> state) => state.DpsTime * (100.0f / state.Relay.Progress);
 
-        /// <summary>Get the Estimated Time To Completion</summary>
+        /// <summary>Get the Estimated Time To Completion (Relative from <see cref="RelayState.LastUntouched"/>).</summary>
         public static double GetEstimatedTimeToCompletion(this RelayState<FateRelay> state) => state.DpsTime * (100.0f / state.Relay.Progress);
     }
 }
